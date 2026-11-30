@@ -16,9 +16,28 @@
     background: var(--bs-tertiary-bg);
 }
 
+.app-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
 .app-main {
     flex: 1;
     min-width: 0;
+}
+
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    background: var(--bs-tertiary-bg);
 }
 
 .row-muted {
@@ -26,7 +45,58 @@
     font-style: italic;
 }
 
-/* needed for edge browser */
 input::-ms-reveal {
     display: none;
+}
+
+/* Sotto i 992px (breakpoint "lg" di Bootstrap) la barra laterale diventa un menu a scomparsa.
+   Se cambi questo valore, cambia anche la classe d-lg-none usata in Layout e Sidebar. */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1045;
+        width: min(280px, 85vw);
+        height: auto;
+        visibility: hidden;
+        transform: translateX(-100%);
+        /* "visibility" cambia dopo lo scorrimento, così il menu resta visibile mentre si chiude */
+        transition: transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    .app-sidebar.aperta {
+        visibility: visible;
+        transform: none;
+        transition: transform 0.2s ease;
+    }
+
+    .app-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(0, 0, 0, 0.5);
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .table-responsive .table th,
+    .table-responsive .table td {
+        white-space: nowrap;
+    }
+
+    .select-list {
+        max-height: 11rem;
+        overflow-y: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-sidebar,
+    .app-sidebar.aperta {
+        transition: none;
+    }
 }

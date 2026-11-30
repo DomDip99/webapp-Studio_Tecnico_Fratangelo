@@ -1,9 +1,10 @@
+import { useId, useState } from 'react'
 import Button from 'react-bootstrap/Button'
 import Col from 'react-bootstrap/Col'
 import ListGroup from 'react-bootstrap/ListGroup'
 import Row from 'react-bootstrap/Row'
 import dayjs from 'dayjs'
-import { BsChevronLeft, BsChevronRight } from 'react-icons/bs'
+import { BsChevronDown, BsChevronLeft, BsChevronRight, BsChevronUp } from 'react-icons/bs'
 import {
   GIORNI_BREVI,
   etichettaGiorno,
@@ -18,6 +19,14 @@ const nomeCompleto = (iso) => `${dayjs(iso).date()} ${nomeMese(iso).toLowerCase(
 // Componente controllato: "value" è il giorno selezionato (ISO), "onChange" riceve il nuovo giorno
 function CalendarioGiorni({ value, onChange, oggi = formatoISO(dayjs()) }) {
   const corrente = dayjs(value)
+  const idElenco = useId()
+  // Sugli schermi piccoli l'elenco dei giorni è chiuso finché non lo si apre
+  const [elencoAperto, setElencoAperto] = useState(false)
+
+  function scegliDalElenco(iso) {
+    onChange(iso)
+    setElencoAperto(false)
+  }
 
   return (
     <Row className='g-3'>
@@ -83,8 +92,24 @@ function CalendarioGiorni({ value, onChange, oggi = formatoISO(dayjs()) }) {
         </div>
       </Col>
 
-      <Col>
-        <ListGroup style={{ maxHeight: 250, overflowY: 'auto' }}>
+      <Col xs={12} lg>
+        <Button
+          type='button'
+          size='sm'
+          variant='outline-secondary'
+          className='d-lg-none mb-2'
+          aria-expanded={elencoAperto}
+          aria-controls={idElenco}
+          onClick={() => setElencoAperto((v) => !v)}
+        >
+          Elenco giorni {elencoAperto ? <BsChevronUp /> : <BsChevronDown />}
+        </Button>
+
+        <ListGroup
+          id={idElenco}
+          className={elencoAperto ? undefined : 'd-none d-lg-flex'}
+          style={{ maxHeight: 250, overflowY: 'auto' }}
+        >
           {giorniDelMese(value).map((iso) => (
             <ListGroup.Item
               key={iso}
@@ -93,7 +118,7 @@ function CalendarioGiorni({ value, onChange, oggi = formatoISO(dayjs()) }) {
               action
               active={iso === value}
               aria-pressed={iso === value}
-              onClick={() => onChange(iso)}
+              onClick={() => scegliDalElenco(iso)}
             >
               {etichettaGiorno(iso)}
             </ListGroup.Item>
