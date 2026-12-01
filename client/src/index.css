@@ -100,3 +100,24 @@ input::-ms-reveal {
         transition: none;
     }
 }
+
+/* Le varianti colorate delle righe delle tabelle usano colori chiari fissi: nel tema scuro si ridefiniscono */
+[data-bs-theme='dark'] .table-danger {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: var(--bs-danger-bg-subtle);
+    --bs-table-border-color: var(--bs-danger-border-subtle);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-hover-bg: var(--bs-danger-border-subtle);
+    --bs-table-active-color: var(--bs-body-color);
+    --bs-table-active-bg: var(--bs-danger-border-subtle);
+}
+
+[data-bs-theme='dark'] .table-success {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: var(--bs-success-bg-subtle);
+    --bs-table-border-color: var(--bs-success-border-subtle);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-hover-bg: var(--bs-success-border-subtle);
+    --bs-table-active-color: var(--bs-body-color);
+    --bs-table-active-bg: var(--bs-success-border-subtle);
+}
