@@ -5,7 +5,7 @@ function SelectList({ title, items, selectedId, onSelect }) {
   return (
     <section className='mb-3'>
       <h3 className='h6 text-uppercase text-muted'>{title}</h3>
-      <ListGroup>
+      <ListGroup className='select-list'>
         {items.map(({ id, label, muted }) => (
           <ListGroup.Item
             key={id}

@@ -16,9 +16,28 @@
     background: var(--bs-tertiary-bg);
 }
 
+.app-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
 .app-main {
     flex: 1;
     min-width: 0;
+}
+
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    background: var(--bs-tertiary-bg);
 }
 
 .row-muted {
@@ -26,7 +45,232 @@
     font-style: italic;
 }
 
-/* needed for edge browser */
 input::-ms-reveal {
     display: none;
+}
+
+/* Sotto i 992px (breakpoint "lg" di Bootstrap) la barra laterale diventa un menu a scomparsa.
+   Se cambi questo valore, cambia anche la classe d-lg-none usata in Layout e Sidebar. */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1045;
+        width: min(280px, 85vw);
+        height: auto;
+        visibility: hidden;
+        transform: translateX(-100%);
+        /* "visibility" cambia dopo lo scorrimento, così il menu resta visibile mentre si chiude */
+        transition: transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    .app-sidebar.aperta {
+        visibility: visible;
+        transform: none;
+        transition: transform 0.2s ease;
+    }
+
+    .app-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(0, 0, 0, 0.5);
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .table-responsive .table th,
+    .table-responsive .table td {
+        white-space: nowrap;
+    }
+
+    .select-list {
+        max-height: 11rem;
+        overflow-y: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-sidebar,
+    .app-sidebar.aperta {
+        transition: none;
+    }
+}
+
+:root,
+[data-bs-theme='light'] {
+    --stlf-primario: #19364b;
+    --stlf-primario-rgb: 25, 54, 75;
+    --stlf-primario-hover: #24506f;
+    --stlf-primario-attivo: #102636;
+    --stlf-su-primario: #ffffff;
+    --stlf-oro: #d6c8a0;
+    --stlf-testata: #19364b;
+    --stlf-barra-attiva: #8f7326;
+
+    --bs-primary-text-emphasis: #102636;
+    --bs-primary: var(--stlf-primario);
+    --bs-primary-rgb: var(--stlf-primario-rgb);
+    --bs-link-color: #19364b;
+    --bs-link-color-rgb: 25, 54, 75;
+    --bs-link-hover-color: #24506f;
+    --bs-primary-bg-subtle: #e3eaf0;
+    --bs-primary-border-subtle: #b7c6d2;
+    --bs-border-color: #d5dde3;
+}
+
+[data-bs-theme='dark'] {
+    --stlf-primario: #8fb4d1;
+    --stlf-primario-rgb: 143, 180, 209;
+    --stlf-primario-hover: #a9c6dd;
+    --stlf-primario-attivo: #a9c6dd;
+    --stlf-su-primario: #121a22;
+    --stlf-oro: #e4d6ae;
+    --stlf-testata: #0e151b;
+    --stlf-barra-attiva: #e4d6ae;
+
+    --bs-primary-text-emphasis: #a9c6dd;
+    --bs-body-bg: #121a22;
+    --bs-body-bg-rgb: 18, 26, 34;
+    --bs-secondary-bg: #1a242e;
+    --bs-tertiary-bg: #1a242e;
+    --bs-border-color: #2c3a47;
+    --bs-link-color: #8fb4d1;
+    --bs-link-color-rgb: 143, 180, 209;
+    --bs-link-hover-color: #a9c6dd;
+    --bs-primary-bg-subtle: #1f3345;
+    --bs-primary-border-subtle: #2f4d66;
+}
+
+/* Bottoni pieni e con solo il bordo */
+.btn-primary {
+    --bs-btn-color: var(--stlf-su-primario);
+    --bs-btn-bg: var(--stlf-primario);
+    --bs-btn-border-color: var(--stlf-primario);
+    --bs-btn-hover-color: var(--stlf-su-primario);
+    --bs-btn-hover-bg: var(--stlf-primario-hover);
+    --bs-btn-hover-border-color: var(--stlf-primario-hover);
+    --bs-btn-active-color: var(--stlf-su-primario);
+    --bs-btn-active-bg: var(--stlf-primario-attivo);
+    --bs-btn-active-border-color: var(--stlf-primario-attivo);
+    --bs-btn-disabled-color: var(--stlf-su-primario);
+    --bs-btn-disabled-bg: var(--stlf-primario);
+    --bs-btn-disabled-border-color: var(--stlf-primario);
+    --bs-btn-focus-shadow-rgb: var(--stlf-primario-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--stlf-primario);
+    --bs-btn-border-color: var(--stlf-primario);
+    --bs-btn-hover-color: var(--stlf-su-primario);
+    --bs-btn-hover-bg: var(--stlf-primario);
+    --bs-btn-hover-border-color: var(--stlf-primario);
+    --bs-btn-active-color: var(--stlf-su-primario);
+    --bs-btn-active-bg: var(--stlf-primario);
+    --bs-btn-active-border-color: var(--stlf-primario);
+    --bs-btn-disabled-color: var(--stlf-primario);
+    --bs-btn-disabled-border-color: var(--stlf-primario);
+    --bs-btn-focus-shadow-rgb: var(--stlf-primario-rgb);
+}
+
+/* Elementi "attivi" degli altri componenti */
+.nav-pills {
+    --bs-nav-pills-link-active-color: var(--stlf-su-primario);
+    --bs-nav-pills-link-active-bg: var(--stlf-primario);
+}
+
+.list-group {
+    --bs-list-group-active-color: var(--stlf-su-primario);
+    --bs-list-group-active-bg: var(--stlf-primario);
+    --bs-list-group-active-border-color: var(--stlf-primario);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-color: var(--stlf-su-primario);
+    --bs-dropdown-link-active-bg: var(--stlf-primario);
+}
+
+.pagination {
+    --bs-pagination-active-color: var(--stlf-su-primario);
+    --bs-pagination-active-bg: var(--stlf-primario);
+    --bs-pagination-active-border-color: var(--stlf-primario);
+}
+
+/* Campi: bordo e alone di focus, checkbox e radio selezionati */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--stlf-primario);
+    box-shadow: 0 0 0 0.25rem rgba(var(--stlf-primario-rgb), 0.25);
+}
+
+.form-check-input:checked,
+.form-check-input[type='checkbox']:indeterminate {
+    background-color: var(--stlf-primario);
+    border-color: var(--stlf-primario);
+}
+
+/* Nel tema scuro lo sfondo è chiaro: la spunta e il pallino devono essere scuri */
+[data-bs-theme='dark'] .form-check-input:checked[type='checkbox'] {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23121a22' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+[data-bs-theme='dark'] .form-check-input:checked[type='radio'] {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23121a22'/%3e%3c/svg%3e");
+}
+
+/* Sidebar: testata blu con filetto oro */
+.app-sidebar-testata {
+    background: var(--stlf-testata);
+    border-bottom: 3px solid var(--stlf-oro);
+}
+
+/* Accordion: colori del marchio al posto del blu di Bootstrap */
+.app-sidebar .accordion {
+    --bs-accordion-active-bg: var(--bs-primary-bg-subtle);
+    --bs-accordion-active-color: var(--bs-body-color);
+    --bs-accordion-btn-focus-border-color: var(--stlf-primario);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(var(--stlf-primario-rgb), 0.25);
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2319364b'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
+}
+
+[data-bs-theme='dark'] .app-sidebar .accordion {
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%238fb4d1'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
+}
+
+/* Voce di menu attiva: tinta leggera, grassetto e barra oro a sinistra */
+.app-sidebar .list-group-item.active {
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-body-color);
+    font-weight: 600;
+    box-shadow: inset 4px 0 0 var(--stlf-barra-attiva);
+}
+
+.table {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Le varianti colorate delle righe delle tabelle usano colori chiari fissi: nel tema scuro si ridefiniscono */
+[data-bs-theme='dark'] .table-danger {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: var(--bs-danger-bg-subtle);
+    --bs-table-border-color: var(--bs-danger-border-subtle);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-hover-bg: var(--bs-danger-border-subtle);
+    --bs-table-active-color: var(--bs-body-color);
+    --bs-table-active-bg: var(--bs-danger-border-subtle);
+}
+
+[data-bs-theme='dark'] .table-success {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: var(--bs-success-bg-subtle);
+    --bs-table-border-color: var(--bs-success-border-subtle);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-hover-bg: var(--bs-success-border-subtle);
+    --bs-table-active-color: var(--bs-body-color);
+    --bs-table-active-bg: var(--bs-success-border-subtle);
 }

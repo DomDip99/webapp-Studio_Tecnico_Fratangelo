@@ -90,4 +90,33 @@ describe('CalendarioGiorni', () => {
 
     expect(onChange).toHaveBeenCalledWith('2026-11-04')
   })
+
+  it('su schermi piccoli l\'elenco dei giorni si apre e si chiude con il pulsante', async () => {
+    const user = userEvent.setup()
+    renderCalendario()
+    const pulsante = screen.getByRole('button', { name: 'Elenco giorni' })
+    const elenco = document.getElementById(pulsante.getAttribute('aria-controls'))
+
+    expect(pulsante).toHaveAttribute('aria-expanded', 'false')
+    expect(elenco).toHaveClass('d-none')
+
+    await user.click(pulsante)
+    expect(pulsante).toHaveAttribute('aria-expanded', 'true')
+    expect(elenco).not.toHaveClass('d-none')
+
+    await user.click(pulsante)
+    expect(elenco).toHaveClass('d-none')
+  })
+
+  it('scegliendo un giorno dall\'elenco l\'elenco si richiude', async () => {
+    const user = userEvent.setup()
+    const onChange = renderCalendario()
+    const pulsante = screen.getByRole('button', { name: 'Elenco giorni' })
+
+    await user.click(pulsante)
+    await user.click(screen.getByRole('button', { name: '10 novembre 2026 - martedì' }))
+
+    expect(onChange).toHaveBeenCalledWith('2026-11-10')
+    expect(pulsante).toHaveAttribute('aria-expanded', 'false')
+  })
 })

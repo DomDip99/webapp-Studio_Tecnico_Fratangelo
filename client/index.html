@@ -2,9 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/Logo_LF.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>App Studio Demo</title>
+    <meta name="theme-color" content="#ffffff" />
+    <title>App Studio - Demo</title>
+    <style>
+      html { background-color: #ffffff; color-scheme: light; }
+      html[data-bs-theme='dark'] { background-color: #121a22; color-scheme: dark; }
+    </style>
+    <script>
+      // Imposta subito il tema salvato (stessa chiave di src/theme/temi.js), per evitare il lampo di colore
+      try {
+        if (localStorage.getItem('stlf-tema') === 'dark') {
+          document.documentElement.setAttribute('data-bs-theme', 'dark');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#121a22');
+        }
+      } catch (e) {
+        // senza storage resta il tema chiaro
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
