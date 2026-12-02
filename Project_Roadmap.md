@@ -1,6 +1,6 @@
 # Project Roadmap
 
-Gestionale per la rendicontazione di fatture, bollette, rate e documenti fiscali, con generazione di report. Progetto di apprendimento. Ultimo aggiornamento: 27/11/2026.
+Gestionale per la rendicontazione di fatture, bollette, rate e documenti fiscali, con generazione di report. Progetto di apprendimento. Ultimo aggiornamento: 01/12/2026.
 
 **Obiettivo:** imparare le basi dell'architettura web, i test e il flusso di lavoro con Git, procedendo per tappe.
 
@@ -24,7 +24,7 @@ Struttura del repo: `client/` (React) e `server/` (Node + Express).
 - **Tag:** si marca ogni tappa conclusa (`v0.1`, `v0.2`, `v0.3`).
 - **Segreti e dati:** `.env` e i file del database (`*.db`, `*.sqlite`) non si committano mai. `.env.example` documenta le variabili.
 - **Test:** si scrivono insieme al codice. Server: Jest + supertest. Client: Vitest + React Testing Library. La copertura si misura con `npm run coverage` nel client. Il layout responsive non si verifica con i test: si controlla a mano.
-- **Importi** in centesimi interi, **date** in formato ISO (`AAAA-MM-GG`), formattati solo in visualizzazione.
+- **Importi** in centesimi interi, **date** in formato ISO (`AAAA-MM-GG`), formattati solo in visualizzazione. Nelle tabelle gli importi sono allineati a destra (`text-end`, anche nell'intestazione della colonna).
 - **Accesso ai dati** in `server/db/`, scritto come funzioni `async`, così il passaggio a PostgreSQL non tocca le route.
 - **Logica nel server:** calcoli, permessi e validazioni stanno nelle API, così ogni interfaccia (computer o telefono) li condivide.
 
@@ -59,11 +59,15 @@ Struttura del repo: `client/` (React) e `server/` (Node + Express).
 - [x] Test di integrazione dell'intera app e controllo della copertura
 
 ### Fase 5: Stile, layout responsive e documentazione
-- [ ] Tema chiaro come base e interruttore chiaro/scuro per tutta l'app
-- [ ] Colori e logo (il logo è in attesa)
-- [ ] Layout responsive per tutta l'app: barra laterale a scomparsa su schermi piccoli, tabelle scorrevoli, form su una colonna
-- [ ] Verifica a mano con la modalità dispositivo del browser (telefono e tablet)
+- [x] Tema chiaro come base e interruttore chiaro/scuro per tutta l'app (scelta ricordata nel browser, nessun lampo bianco al caricamento)
+- [x] Colori e logo: palette blu e oro ricavata dal logo, varianti per il tema scuro, loghi SVG nel login e nella barra laterale, favicon
+- [x] Layout responsive per tutta l'app: barra laterale a scomparsa su schermi piccoli, tabelle scorrevoli, form su una colonna
+- [x] Verifica a mano con la modalità dispositivo del browser (telefono e tablet)
+- [x] Barra laterale: testata blu con filetto oro, voce attiva evidenziata, pagina di benvenuto dopo il login con il menu chiuso
+- [x] Importi allineati a destra con cifre di larghezza uguale; titolo della scheda del browser diverso per ogni pagina
 - [x] Documenti aggiornati (README, roadmap, note di progetto)
+
+Rimandato a dopo le prime prove con gli utenti: stampa (regole `@media print`), stato non solo a colori (testo o icona oltre al rosso e al verde), tabelle su telefono con colonne prioritarie, barra laterale tutta blu. Il layout resta volutamente vicino al programma originale, per rendere facile il passaggio.
 
 ### Fase 6: Database SQLite
 - [ ] Progettare lo schema a partire da `NOTE-PROGETTO.md`

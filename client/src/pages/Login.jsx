@@ -8,8 +8,12 @@ import InputGroup from "react-bootstrap/InputGroup";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 import { useAuth } from "../auth/useAuth.js";
 import ThemeToggle from "../components/ThemeToggle.jsx";
+import Logo from "../components/Logo.jsx";
+import { useTitoloPagina } from "../hooks/useTitoloPagina.js";
 
 function Login() {
+  useTitoloPagina();
+
   const { user, login } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -32,6 +36,9 @@ function Login() {
       <ThemeToggle className="position-absolute top-0 end-0 m-3" />
       <Card style={{ width: "100%", maxWidth: 380 }}>
         <Card.Body className="p-4">
+          <div className="text-center mb-3">
+            <Logo height={96} />
+          </div>
           <h1 className="h3 text-center mb-1">STLF</h1>
           <h2 className="h6 text-center text-muted mb-4">Accedi</h2>
 

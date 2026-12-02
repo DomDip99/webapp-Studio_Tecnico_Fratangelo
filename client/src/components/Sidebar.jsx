@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import { sezioniVisibili } from "../config/menu.js";
 import { useAuth } from "../auth/useAuth.js";
 import ThemeToggle from "./ThemeToggle.jsx";
+import Logo from "./Logo.jsx";
 
 // "aperta" e "onChiudi" servono solo per il menu a scomparsa degli schermi piccoli
 function Sidebar({
@@ -19,9 +20,9 @@ function Sidebar({
   const { user, logout } = useAuth();
 
   const sezioni = sezioniVisibili(user.ruolo);
-  const sezioneAttiva =
-    sezioni.find((s) => s.items.some((i) => i.path === pathname))?.id ??
-    "gestione";
+  const sezioneAttiva = sezioni.find((s) =>
+    s.items.some((i) => i.path === pathname),
+  )?.id;
   const voceCorrente = sezioni
     .flatMap((s) => s.items)
     .find((i) => i.path === pathname);
@@ -32,18 +33,19 @@ function Sidebar({
       id="menu-laterale"
       className={`app-sidebar${aperta ? " aperta" : ""}`}
     >
-      <div className="d-flex align-items-center justify-content-between pe-2">
+      <div className="app-sidebar-testata d-flex align-items-center justify-content-between pe-2">
         <NavLink
           to="/"
           onClick={onChiudi}
-          className="p-3 fs-5 fw-bold text-body text-decoration-none"
+          className="d-flex align-items-center gap-2 p-3 fs-5 fw-bold text-white text-decoration-none"
         >
+          <Logo height={32} suSfondoScuro />
           STLF
         </NavLink>
         <Button
           type="button"
           variant="link"
-          className="d-lg-none text-body p-1"
+          className="d-lg-none text-white p-1"
           aria-label="Chiudi menu"
           onClick={onChiudi}
         >

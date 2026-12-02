@@ -96,4 +96,27 @@ describe("Tema chiaro/scuro", () => {
       screen.getByRole("button", { name: "Tema scuro" }),
     ).toBeInTheDocument();
   });
+
+  it("aggiorna il colore della barra del browser", async () => {
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = "#ffffff";
+    document.head.append(meta);
+
+    const user = userEvent.setup();
+    render(
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>,
+    );
+
+    // ...render con ThemeProvider e premi il pulsante del tema, come negli altri test
+    await user.click(screen.getByRole("button", { name: "Tema scuro" }));
+    expect(meta).toHaveAttribute("content", "#121a22");
+
+    await user.click(screen.getByRole("button", { name: "Tema chiaro" }));
+    expect(meta).toHaveAttribute("content", "#ffffff");
+
+    meta.remove();
+  });
 });
